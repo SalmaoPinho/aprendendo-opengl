@@ -92,41 +92,49 @@ int cpoints[12][2] ={{10,10},{40,40}, {20,40}, {40,60}, {30,60}, {50,80}, {60,80
  {70,60}, {90,40}, {70,40}, {100,10}};
  int dpoints[5][2] = {{35,10}, {75,10}, {20,50}, {90,50}, {55,75}};
 
+// Desenha todas as formas centradas na origem (0,0)
+// Centro das formas: x=(10+100)/2=55, y=(160+690)/2=425
 void formloop()
 {
-  offy=600;
+  offx = -55;
+  offy = 600 - 425;   // 175
   drawlineloop(10, points);
-  offy-=150;
+  offy = 450 - 425;   // 25
   drawtriangles(bpoints);
-  offy-=150;
+  offy = 300 - 425;   // -125
   drawlineloop(12, cpoints);
-  offy-=150;
-    for (int i=0; i < 5; i++)
+  offy = 150 - 425;   // -275
+  for (int i=0; i < 5; i++)
   {
     for (int e=0; e < 5; e++)
     {
       drawline(dpoints[i][0], dpoints[i][1], dpoints[e][0], dpoints[e][1]);
     }
   }
+  offx = 0;
+  offy = 0;
 }
 
 void display(void){
   glClear(GL_COLOR_BUFFER_BIT);               // limpa a janela
   glColor3f (0.0, 0.0, 0.0);
+
   for (int i=0; i<3; i++)
   {
     glPushMatrix();
-    glTranslatef(150 + i*350, 400, 0);  // posiciona no centro
-    
+
+    // Posiciona o grupo na tela
+    glTranslatef(150 + i*300, 384, 0);
+
+    // Rotaciona (as formas ja estao centradas na origem)
     if (i==1) {
       glColor3f (1.0, 0.0, 0.0);
-      glRotatef(60, 0, 0, 1);  // rotaciona ao redor do centro
+      glRotatef(60, 0, 0, 1);
     } else if (i==2) {
       glColor3f (0.0, 0.0, 1.0);
       glRotatef(120, 0, 0, 1);
     }
-    
-    glTranslatef(-150, -400, 0);  // volta para desenhar
+
     formloop();
     glPopMatrix();
   }
